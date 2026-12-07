@@ -42,7 +42,7 @@ void Manager::buildTree(ifstream& accounts)
     for (;;) {
        info = new Account;
        successfulRead = info->setAccountData(accounts); // setting the data of
-       if (accounts.eof()) {                           //accounts
+       if (!accounts) {          // end of file or unreadable input
           delete info;
           info = nullptr;
           break;
@@ -64,11 +64,10 @@ void Manager::buildQueue(ifstream& actions)
 {
     Action* info;
     bool successfulRead = false;                    // read good data
-    bool success = false;                           // successfully insert
     for (;;) {
        info = new Action;
        successfulRead = info->setActionData(actions); // setting the data of
-       if (actions.eof()) {                           //accounts
+       if (!actions) {           // end of file or unreadable input
           delete info;
           info = nullptr;
           break;
@@ -77,9 +76,6 @@ void Manager::buildQueue(ifstream& actions)
        // insert good data into the list, otherwise ignore it
        if (successfulRead) {
            action.push(info);            //inserting into the queue if the read
-           
-           if(action.back() == info)
-               success = true;              //was successful
        }
        else {
            delete info;

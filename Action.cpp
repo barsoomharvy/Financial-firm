@@ -97,7 +97,7 @@ void Action::perform(const BSTree& data)
                 moveTo, this);
             else
             {
-                cout<<"Unkown client ID "<<realID2 <<" or "<<realID
+                cout<<"Unknown client ID "<<realID2 <<" or "<<realID
                 << " requested" << endl;
                 delete this;
             }
@@ -127,7 +127,7 @@ void Action::perform(const BSTree& data)
     }
     else
     {
-        cout << "Unkown client ID "<< realID << " requested." << endl;
+        cout << "Unknown client ID "<< realID << " requested." << endl;
         delete this;
     }
 }

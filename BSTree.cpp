@@ -105,14 +105,14 @@ void BSTree::display() const
 //------------------------------------------------------------------------------
 void BSTree::displayHelper(Node* cur) const
 {
-    
-    if(cur->left != nullptr) //traversing left to go to smallest account
-        displayHelper(cur->left);
-    
+    if (cur == nullptr)     //empty tree or past a leaf: nothing to print
+        return;
+
+    displayHelper(cur->left);   //traversing left to go to smallest account
+
     cout << *cur->data << endl; //printing then recursing right
-    
-    if(cur->right != nullptr)
-        displayHelper(cur->right);
+
+    displayHelper(cur->right);
 }
 //------------------------------------------------------------------------------
 bool BSTree::isEmpty() const
