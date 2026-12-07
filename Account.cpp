@@ -49,7 +49,7 @@ Account::Account()
 //------------------------------------------------------------------------------
 Account::~Account()
 {
-    for(int i = 0 ; i < HistoryList.size(); i++)
+    for(size_t i = 0; i < HistoryList.size(); i++)
     {
         delete HistoryList[i]; //deleting the object and freeing it.
         HistoryList[i] = nullptr;
@@ -156,7 +156,7 @@ void Account::withdraw(int amount, int accNum, Action* ac)
     {
         cout<<"Unable to withdraw from " << ac->getAccountName()
         << " of " << firstName << " " << lastName
-        << " due to insufficent funds. " << endl;
+        << " due to insufficient funds. " << endl;
         delete ac; //this is an object that won't be added to the
         ac = nullptr; //historyList so it should be deleted here.
     }
@@ -176,7 +176,7 @@ void Account::move(int amount, int accFrom, int to, Account* account, Action* ac
     {
         cout<<"Unable to move money from " << ac->getAccountName()
         << " of " << firstName << " " << lastName
-        << " due to insufficent funds. " << endl;
+        << " due to insufficient funds. " << endl;
         delete ac; //this is an object that won't be added to the
         ac = nullptr; //historyList so it should be deleted here.
     }
@@ -193,7 +193,7 @@ void Account::displayHistory(Action* ac)
     cout<< "Type " <<  setw(12) << "Amount " << setw(9) << "Detail" << endl;
     cout<< "---------" << " " << "---------" << " " << "-----------------"
     <<endl;
-    for(int i = 0; i < HistoryList.size(); i++)
+    for(size_t i = 0; i < HistoryList.size(); i++)
     {
         cout<<*HistoryList[i]; //printing the action object
     }

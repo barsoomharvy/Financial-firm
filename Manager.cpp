@@ -64,7 +64,6 @@ void Manager::buildQueue(ifstream& actions)
 {
     Action* info;
     bool successfulRead = false;                    // read good data
-    bool success = false;                           // successfully insert
     for (;;) {
        info = new Action;
        successfulRead = info->setActionData(actions); // setting the data of
@@ -77,9 +76,6 @@ void Manager::buildQueue(ifstream& actions)
        // insert good data into the list, otherwise ignore it
        if (successfulRead) {
            action.push(info);            //inserting into the queue if the read
-           
-           if(action.back() == info)
-               success = true;              //was successful
        }
        else {
            delete info;
