@@ -42,7 +42,7 @@ void Manager::buildTree(ifstream& accounts)
     for (;;) {
        info = new Account;
        successfulRead = info->setAccountData(accounts); // setting the data of
-       if (accounts.eof()) {                           //accounts
+       if (!accounts) {          // end of file or unreadable input
           delete info;
           info = nullptr;
           break;
@@ -67,7 +67,7 @@ void Manager::buildQueue(ifstream& actions)
     for (;;) {
        info = new Action;
        successfulRead = info->setActionData(actions); // setting the data of
-       if (actions.eof()) {                           //accounts
+       if (!actions) {           // end of file or unreadable input
           delete info;
           info = nullptr;
           break;
